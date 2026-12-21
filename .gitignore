@@ -18,3 +18,5 @@ __pycache__/
 
 # offline dataset-prep download cache
 /.data_cache/
+
+legacy/
