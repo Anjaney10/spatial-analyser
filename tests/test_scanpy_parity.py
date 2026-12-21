@@ -26,7 +26,7 @@ from spatial_analyser.spatial import build_spatial_graph, compute_morans_i  # no
 
 
 @pytest.fixture(scope="module")
-def pbmc():
+def pbmc_ds():
     return asyncio.run(fetch_curated_dataset("pbmc3k_workshop.h5ad", CURATED_DIR))
 
 
@@ -39,12 +39,12 @@ def _hvg_parity(x_lognorm: sp.csr_matrix, n_top: int) -> tuple[pd.DataFrame, pd.
 
 
 @pytest.mark.parametrize("source", ["synthetic", "pbmc"])
-def test_hvg_parity(source, pbmc):
+def test_hvg_parity(source, pbmc_ds):
     if source == "synthetic":
         counts, _, _ = planted_clusters()
         x, n_top = normalize_and_log1p(counts), 60
     else:
-        x, n_top = pbmc.x_expr, 1000
+        x, n_top = pbmc_ds.x_expr, 1000
     ours, ref = _hvg_parity(x, n_top)
     np.testing.assert_allclose(ours["dispersions_norm"], ref["dispersions_norm"].to_numpy(),
                                rtol=1e-4, atol=1e-5, equal_nan=True)
@@ -52,7 +52,8 @@ def test_hvg_parity(source, pbmc):
     assert agree == 1.0
 
 
-def test_wilcoxon_parity(pbmc):
+def test_wilcoxon_parity(pbmc_ds):
+    pbmc = pbmc_ds
     labels = pbmc.obs["cell_type"].astype(str)
     keep = labels != "Low quality (excluded in reference)"
     x = pbmc.x_expr[np.flatnonzero(keep.to_numpy())]
@@ -88,3 +89,42 @@ def test_morans_parity_with_precomputed_squidpy():
     rho = pd.Series(ours.loc[genes, "I"]).corr(ref.loc[genes, "I"], method="spearman")
     assert rho > 0.95
     np.testing.assert_allclose(ours.loc[genes, "I"], ref.loc[genes, "I"], atol=0.08)
+
+
+@pytest.mark.parametrize(("fixture", "embedding"), [("pbmc", "precomputed_umap"),
+                                                    ("visium", "pca")])
+def test_exported_script_runs_with_scanpy(fixture, embedding, request, tmp_path):
+    """The generated script runs end-to-end on the curated data with real scanpy/squidpy."""
+    import dataclasses
+    import shutil
+    import subprocess
+    import sys
+
+    from sklearn.metrics import adjusted_rand_score
+
+    from spatial_analyser.code_export import ExportMeta, generate_scanpy_script
+
+    run = request.getfixturevalue(fixture)
+    params = dataclasses.replace(run["params"], embedding_method=embedding)
+    nhood_key = run["annotation"] if run["raw"].modality == "spatial" else "leiden"
+    meta = ExportMeta.from_dataset(run["raw"], run["filename"], run["annotation"], nhood_key)
+    script = tmp_path / "analysis.py"
+    script.write_text(generate_scanpy_script(params, meta))
+    shutil.copy(CURATED_DIR / run["filename"], tmp_path / run["filename"])
+    result = subprocess.run([sys.executable, "-W", "ignore", str(script)], cwd=tmp_path,
+                            capture_output=True, text=True, timeout=600, check=False)
+    assert result.returncode == 0, result.stderr[-3000:]
+
+    expected = {"pca_elbow.png", f"embedding_{embedding}.png", "markers_dotplot.png",
+                "markers_leiden.csv", f"{run['raw'].name}_analysed.h5ad"}
+    if run["raw"].modality == "spatial":
+        expected |= {"nhood_enrichment.png", "spatial.png"}
+    assert expected <= {p.name for p in tmp_path.iterdir()}
+
+    out = ad.read_h5ad(tmp_path / f"{run['raw'].name}_analysed.h5ad")
+    assert out.n_obs == run["data"].n_obs  # identical QC filtering
+    assert out.n_vars == run["data"].n_vars
+    app_labels = pd.Series(np.asarray(run["leiden"]), index=run["data"].obs.index)
+    ari = adjusted_rand_score(app_labels.loc[out.obs_names], out.obs["leiden"])
+    print(f"{fixture}: ARI(app Leiden, exported-script Leiden) = {ari:.3f}")
+    assert ari > 0.5

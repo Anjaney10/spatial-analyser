@@ -207,3 +207,51 @@ def planted_clusters(
     size_factors = rng.lognormal(0.0, 0.3, size=(n, 1))
     counts = rng.poisson(rates * size_factors).astype(np.float32)
     return sp.csr_matrix(counts), truth, markers
+
+
+# --------------------------------------------------------------------------------------
+# full engine on both curated datasets (session-scoped: shared by e2e + plot tests)
+# --------------------------------------------------------------------------------------
+def _manifest() -> dict:
+    import json
+
+    return {d["filename"]: d for d in json.loads(
+        (CURATED_DIR / "manifest.json").read_text())["datasets"]}
+
+
+def run_curated_pipeline(filename: str) -> dict:
+    import asyncio
+
+    from spatial_analyser import embedding as em
+    from spatial_analyser import preprocess as pp
+    from spatial_analyser.io import fetch_curated_dataset
+    from spatial_analyser.models import PipelineParams
+
+    entry = _manifest()[filename]
+    params = PipelineParams(**entry["qc_defaults"])
+    ds = asyncio.run(fetch_curated_dataset(filename, CURATED_DIR))
+    qc = pp.compute_qc_metrics(ds)
+    filtered = pp.filter_dataset(ds, qc, min_genes=params.min_genes,
+                                 min_cells=params.min_cells, max_pct_mt=params.max_pct_mt)
+    data = pp.normalize_dataset(filtered.dataset, params.target_sum)
+    hvg = pp.select_hvgs(data.x_expr, data.var.index, params.n_top_genes)
+    pca = em.compute_pca(data.x_expr, params.n_pcs, hvg["highly_variable"].to_numpy(),
+                         params.random_state)
+    knn = em.build_knn_graph(pca.x_pca, params.n_neighbors)
+    leiden = em.run_leiden(knn.connectivities, params.leiden_resolution, params.random_state)
+    embedding = em.compute_2d_embedding("pca", pca.x_pca)
+    umap = em.compute_2d_embedding("precomputed_umap", dataset=data)
+    return {"raw": ds, "qc": qc, "filtered": filtered, "data": data, "hvg": hvg, "pca": pca,
+            "knn": knn, "leiden": leiden, "embedding": embedding, "umap": umap,
+            "params": params, "annotation": entry["annotation_key"], "manifest": entry,
+            "filename": filename}
+
+
+@pytest.fixture(scope="session")
+def pbmc():
+    return run_curated_pipeline("pbmc3k_workshop.h5ad")
+
+
+@pytest.fixture(scope="session")
+def visium():
+    return run_curated_pipeline("visium_hne_workshop.h5ad")

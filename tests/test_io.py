@@ -341,7 +341,7 @@ def test_manifest_matches_files(curated_datasets):
 
 
 def test_compact_uint16_matrix_is_upcast_for_scipy(tmp_path):
-    """Curated files store uint16 data/indices; scipy/sklearn must see float32/int32."""
+    """Third-party files may store uint16 data/indices; scipy/sklearn must see float32/int32."""
     import h5py
 
     counts = make_counts()
@@ -366,5 +366,7 @@ def test_curated_files_are_compact_on_disk_but_upcast_on_load(curated_datasets):
 
     for fn, ds in curated_datasets.items():
         with h5py.File(CURATED_DIR / fn, "r") as f:
-            assert f["X/data"].dtype == np.uint16 and f["X/indices"].dtype == np.uint16
+            # compact uint16 values; int32 indices so scipy/scanpy can use the file as-is
+            assert f["X/data"].dtype == np.uint16 and f["X/indices"].dtype == np.int32
+            assert f["X/indptr"].dtype == np.int32  # must match indices for scipy/anndata
         assert ds.x_counts.indices.dtype == np.int32 and ds.x_counts.data.dtype == np.float32

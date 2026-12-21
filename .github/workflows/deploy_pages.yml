@@ -1,0 +1,58 @@
+name: Deploy Spatial Analyser to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up pixi environment (locked to pixi.lock)
+        uses: prefix-dev/setup-pixi@v0.8.1
+        with:
+          locked: true
+
+      - name: Run unit tests
+        run: pixi run test
+
+      - name: Run linter
+        run: pixi run lint
+
+      - name: Check marimo notebook DAG
+        run: pixi run marimo check apps/spatial_analyser_app.py
+
+      - name: Build WASM site
+        run: pixi run build-wasm
+
+      - name: Add .nojekyll for GitHub Pages
+        run: touch _site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -127,7 +127,14 @@ def _compact_x(src: Path, dst: Path) -> None:
         u16_max = np.iinfo(np.uint16).max
         data_dtype = np.uint16 if data.max(initial=0) <= u16_max else np.uint32
         n_cols = int(x_in.attrs["shape"][1])
-        idx_dtype = np.uint16 if n_cols - 1 <= u16_max else np.uint32
+        # indices must stay int32/int64: scipy's compiled sparse routines (used by scanpy
+        # when attendees open these files) reject uint16 indices. With shuffle+gzip the
+        # extra bytes cost only ~30 KB; the uint16 *values* are fine for scipy.
+        # indptr must use the SAME dtype as indices: anndata loads them as stored and
+        # scipy's in-place routines (e.g. eliminate_zeros in sc.pp.calculate_qc_metrics)
+        # reject mixed int32/int64 index arrays.
+        fits_int32 = max(n_cols - 1, int(indptr[-1])) <= np.iinfo(np.int32).max
+        idx_dtype = np.int32 if fits_int32 else np.int64
         compact_data = np.rint(data).astype(data_dtype)
         compact_indices = indices.astype(idx_dtype)
         # lossless-cast guards: counts must be non-negative integers that fit the dtype
@@ -140,7 +147,7 @@ def _compact_x(src: Path, dst: Path) -> None:
         opts = {"compression": "gzip", "compression_opts": 9, "shuffle": True}
         x_out.create_dataset("data", data=compact_data, **opts)
         x_out.create_dataset("indices", data=compact_indices, **opts)
-        x_out.create_dataset("indptr", data=indptr.astype(np.int64), **opts)
+        x_out.create_dataset("indptr", data=indptr.astype(idx_dtype), **opts)
 
 
 def _write(adata: ad.AnnData, path: Path) -> int:
@@ -151,6 +158,10 @@ def _write(adata: ad.AnnData, path: Path) -> int:
     back = ad.read_h5ad(path)  # round-trip check with real anndata
     if (back.X != adata.X).nnz or back.shape != adata.shape:
         raise AssertionError(f"round-trip mismatch for {path.name}")
+    # the file must be directly usable by scipy/scanpy (in-place sparse routines)
+    if back.X.indices.dtype != back.X.indptr.dtype:
+        raise AssertionError(f"{path.name}: indices/indptr dtypes differ")
+    back.X.eliminate_zeros()
     size = path.stat().st_size
     if size > MAX_FILE_BYTES:
         raise SystemExit(f"{path.name} is {size / 1024**2:.2f} MB > 5 MB budget")
@@ -382,7 +393,10 @@ def main() -> None:
             "squidpy": __import__("squidpy").__version__,
             "anndata": ad.__version__,
         },
-        "counts_storage": "raw integer counts in X (uint16 CSR, shuffle+gzip); no layers",
+        "counts_storage": (
+            "raw integer counts in X (CSR: uint16 values, int32 indices, shuffle+gzip); "
+            "no layers"
+        ),
         "datasets": entries,
     }
     (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")

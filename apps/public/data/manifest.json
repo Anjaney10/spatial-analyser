@@ -6,7 +6,7 @@
     "squidpy": "1.6.6",
     "anndata": "0.12.19"
   },
-  "counts_storage": "raw integer counts in X (uint16 CSR, shuffle+gzip); no layers",
+  "counts_storage": "raw integer counts in X (CSR: uint16 values, int32 indices, shuffle+gzip); no layers",
   "datasets": [
     {
       "id": "pbmc3k",
@@ -17,8 +17,8 @@
       "technology": "10x Chromium 3' v1",
       "n_obs": 2700,
       "n_vars": 2811,
-      "size_bytes": 2054972,
-      "sha256": "ab3e19eb3d9d76263649c7cf7fdd1c928838de46ad5eb924a66fea26c063fc6e",
+      "size_bytes": 2151170,
+      "sha256": "22bddcee623376f9d3d67f7c0707afcb13f75b5102204b27f089d63011e45c44",
       "annotation_key": "cell_type",
       "default_color_by": "cell_type",
       "obs_columns": [
@@ -47,8 +47,8 @@
       "technology": "10x Visium (coronal section, H&E)",
       "n_obs": 2688,
       "n_vars": 2611,
-      "size_bytes": 4621553,
-      "sha256": "fe54968c54bde6831ad4f0b57247f3faee62dabb676e5bb5e0a6dea81fabcde2",
+      "size_bytes": 4652684,
+      "sha256": "a0a865c59b3b58c31e644e7f9359379c048b7c7079452a3bdf2addc09ad74eb9",
       "annotation_key": "cluster",
       "default_color_by": "cluster",
       "obs_columns": [

@@ -27,11 +27,11 @@ ruff = "*"
 spatial_analyser = { path = ".", editable = true }
 
 [tasks]
-app = "marimo run apps/spatial_analyser_app.py"
-edit = "marimo edit apps/spatial_analyser_app.py"
+app = "marimo run apps/spatial_analyser_app.py --no-sandbox"
+edit = "marimo edit apps/spatial_analyser_app.py --no-sandbox"
 test = "pytest -q"
 lint = "ruff check src tests scripts apps"
-build-wasm = "marimo export html-wasm apps/spatial_analyser_app.py -o _site --mode run -f --no-sandbox"
+build-wasm = "marimo export html-wasm apps/spatial_analyser_app.py -o _site --mode run --no-show-code -f --no-sandbox"
 serve-wasm = "python -m http.server 8000 -d _site"
 
 # ---------------------------------------------------------------------------
