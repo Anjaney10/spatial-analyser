@@ -2,7 +2,7 @@
 
 Zero-install, client-side interactive teaching app for **single-cell and spatial transcriptomics**, built with [marimo](https://marimo.io) and exported to WebAssembly (Pyodide). Everything runs directly in the browser — no backend server, no login, and no local installation required for workshop attendees.
 
-**Live workshop app:** `https://Anjaney10.github.io/spatial_analyser/`
+**Live workshop app:** `https://anjaney10.github.io/spatial-analyser`
 
 ## Modes
 
