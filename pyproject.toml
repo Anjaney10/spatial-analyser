@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "spatial_analyser"
+version = "0.1.0"
+description = "Zero-install, WASM-safe single-cell and spatial transcriptomics teaching app (marimo)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+# Runtime deps are restricted to the WASM-safe allowlist in CLAUDE.md.
+# Never add scanpy / squidpy / anndata / numba / umap-learn / leidenalg here.
+dependencies = [
+    "marimo>=0.21.0",
+    "numpy",
+    "scipy",
+    "pandas",
+    "scikit-learn",
+    "h5py",
+    "igraph",
+    "plotly",
+    "Pillow",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/spatial_analyser"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["legacy"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B"]

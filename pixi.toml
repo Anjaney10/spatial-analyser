@@ -1,0 +1,53 @@
+[workspace]
+name = "spatial_analyser"
+version = "0.1.0"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64", "osx-64", "win-64"]
+
+# ---------------------------------------------------------------------------
+# default: WASM-safe app runtime + test/lint tooling (see CLAUDE.md allowlist)
+# ---------------------------------------------------------------------------
+[dependencies]
+python = ">=3.11,<3.13"
+marimo = ">=0.21.0"
+numpy = "*"
+scipy = "*"
+pandas = "*"
+scikit-learn = "*"
+h5py = "*"
+python-igraph = "*"
+plotly = "*"
+pillow = "*"
+uv = "*"
+hatchling = "*"
+pytest = "*"
+ruff = "*"
+
+[pypi-dependencies]
+spatial_analyser = { path = ".", editable = true }
+
+[tasks]
+app = "marimo run apps/spatial_analyser.py"
+edit = "marimo edit apps/spatial_analyser.py"
+test = "pytest -q"
+lint = "ruff check src tests scripts apps"
+build-wasm = "marimo export html-wasm apps/spatial_analyser.py -o _site --mode run"
+serve-wasm = "python -m http.server 8000 -d _site"
+
+# ---------------------------------------------------------------------------
+# prep: offline dataset preparation ONLY (scripts/prepare_datasets.py)
+# ---------------------------------------------------------------------------
+[feature.prep.dependencies]
+scanpy = "*"
+squidpy = "<1.8.0"
+anndata = "*"
+zarr = "<3.0.0"
+spatialdata = "<0.7.0"
+leidenalg = "*"
+
+[feature.prep.tasks]
+prep-data = "python scripts/prepare_datasets.py"
+
+[environments]
+default = { solve-group = "default" }
+prep = { features = ["prep"] }

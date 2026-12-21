@@ -1,1 +1,17 @@
 /idea.md
+
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+# build / export outputs
+_site/
+apps/public/wheels/
+dist/
+build/
+
+# python caches
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info
