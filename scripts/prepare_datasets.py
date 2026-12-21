@@ -124,12 +124,22 @@ def _compact_x(src: Path, dst: Path) -> None:
         data = x_in["data"][()]
         indices = x_in["indices"][()]
         indptr = x_in["indptr"][()]
-        data_dtype = np.uint16 if data.max(initial=0) <= np.iinfo(np.uint16).max else np.uint32
+        u16_max = np.iinfo(np.uint16).max
+        data_dtype = np.uint16 if data.max(initial=0) <= u16_max else np.uint32
         n_cols = int(x_in.attrs["shape"][1])
-        idx_dtype = np.uint16 if n_cols <= np.iinfo(np.uint16).max else np.uint32
+        idx_dtype = np.uint16 if n_cols - 1 <= u16_max else np.uint32
+        compact_data = np.rint(data).astype(data_dtype)
+        compact_indices = indices.astype(idx_dtype)
+        # lossless-cast guards: counts must be non-negative integers that fit the dtype
+        if data.min(initial=0) < 0 or not np.array_equal(compact_data, data):
+            raise AssertionError(f"X/data does not fit {np.dtype(data_dtype).name} losslessly")
+        if indices.max(initial=0) > np.iinfo(idx_dtype).max or not np.array_equal(
+            compact_indices, indices
+        ):
+            raise AssertionError(f"X/indices do not fit {np.dtype(idx_dtype).name}")
         opts = {"compression": "gzip", "compression_opts": 9, "shuffle": True}
-        x_out.create_dataset("data", data=np.rint(data).astype(data_dtype), **opts)
-        x_out.create_dataset("indices", data=indices.astype(idx_dtype), **opts)
+        x_out.create_dataset("data", data=compact_data, **opts)
+        x_out.create_dataset("indices", data=compact_indices, **opts)
         x_out.create_dataset("indptr", data=indptr.astype(np.int64), **opts)
 
 
@@ -199,6 +209,9 @@ def prepare_pbmc(n_hvg: int, n_top_expr: int) -> dict:
         "obs_columns": list(out.obs.columns),
         "obsm_keys": list(out.obsm.keys()),
         "median_fraction_counts_retained": round(retained, 4),
+        # %MT on the shipped gene subset is ~1.2x the full-transcriptome value (MT genes
+        # are all kept, the denominator shrinks); 6% here ~ the scanpy tutorial's 5%.
+        "qc_defaults": {"min_genes": 200, "min_cells": 3, "max_pct_mt": 6.0},
         "description": (
             "~2,700 peripheral blood mononuclear cells from a healthy donor. All cells are "
             "kept (including low-quality ones) so QC filtering can be explored; cell types "
@@ -328,6 +341,9 @@ def prepare_visium(n_hvg: int, n_top_expr: int, n_moran: int) -> dict:
         "spatial_offset_fullres": [round(float(v), 3) for v in offset_fullres],
         "n_moran_genes": int(len(moran)),
         "median_fraction_counts_retained": round(retained, 4),
+        # Mouse-brain Visium is MT-rich (full-transcriptome median ~16%) and the subset
+        # inflates %MT ~1.8x (median ~28%); 50% only removes clear outliers.
+        "qc_defaults": {"min_genes": 200, "min_cells": 3, "max_pct_mt": 50.0},
         "description": (
             "Coronal section of the adult mouse brain with an H&E image. Spot annotations "
             "('cluster') are the anatomical regions provided by squidpy; Moran's I was "

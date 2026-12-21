@@ -29,6 +29,11 @@
         "X_umap"
       ],
       "median_fraction_counts_retained": 0.8395,
+      "qc_defaults": {
+        "min_genes": 200,
+        "min_cells": 3,
+        "max_pct_mt": 6.0
+      },
       "description": "~2,700 peripheral blood mononuclear cells from a healthy donor. All cells are kept (including low-quality ones) so QC filtering can be explored; cell types come from the scanpy PBMC3k tutorial (cells that failed its QC are labelled 'Low quality (excluded in reference)').",
       "source": "scanpy.datasets.pbmc3k() + pbmc3k_processed() louvain labels",
       "precomputed": "scanpy on the full transcriptome: normalize_total(1e4) -> log1p -> highly_variable_genes(seurat, 2000) -> pca(50) -> neighbors(15, 30 PCs) -> umap -> leiden(igraph, resolution 1.0)"
@@ -66,6 +71,11 @@
       ],
       "n_moran_genes": 1000,
       "median_fraction_counts_retained": 0.5787,
+      "qc_defaults": {
+        "min_genes": 200,
+        "min_cells": 3,
+        "max_pct_mt": 50.0
+      },
       "description": "Coronal section of the adult mouse brain with an H&E image. Spot annotations ('cluster') are the anatomical regions provided by squidpy; Moran's I was computed on the top highly variable genes with a 6-neighbour hexagonal grid.",
       "source": "squidpy.datasets.visium_hne_adata() (raw counts from .raw.X)",
       "precomputed": "scanpy on the full transcriptome: normalize_total(1e4) -> log1p -> highly_variable_genes(seurat, 2000) -> pca(50) -> neighbors(15, 30 PCs) -> umap -> leiden(igraph, resolution 1.0); squidpy spatial_neighbors(grid, 6) + spatial_autocorr(moran)"

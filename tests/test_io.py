@@ -338,3 +338,33 @@ def test_manifest_matches_files(curated_datasets):
         assert entry["n_obs"] == ds.n_obs and entry["n_vars"] == ds.n_vars
         assert entry["modality"] == ds.modality
         assert entry["size_bytes"] == (CURATED_DIR / fn).stat().st_size
+
+
+def test_compact_uint16_matrix_is_upcast_for_scipy(tmp_path):
+    """Curated files store uint16 data/indices; scipy/sklearn must see float32/int32."""
+    import h5py
+
+    counts = make_counts()
+    path = tmp_path / "compact.h5ad"
+    from conftest import write_h5ad
+
+    write_h5ad(path, counts, make_obs(counts.shape[0]), make_var(counts.shape[1]))
+    with h5py.File(path, "r+") as f:
+        for key, dtype in (("data", np.uint16), ("indices", np.uint16), ("indptr", np.int64)):
+            values = f["X"][key][()].astype(dtype)
+            del f["X"][key]
+            f["X"].create_dataset(key, data=values, compression="gzip", shuffle=True)
+    ds = load_h5ad_bytes(path.read_bytes(), "compact", is_wasm=False)
+    for mat in (ds.x_counts, ds.x_expr):
+        assert mat.data.dtype == np.float32
+        assert mat.indices.dtype == np.int32 and mat.indptr.dtype == np.int32
+    np.testing.assert_array_equal(ds.x_counts.toarray(), counts.toarray())
+
+
+def test_curated_files_are_compact_on_disk_but_upcast_on_load(curated_datasets):
+    import h5py
+
+    for fn, ds in curated_datasets.items():
+        with h5py.File(CURATED_DIR / fn, "r") as f:
+            assert f["X/data"].dtype == np.uint16 and f["X/indices"].dtype == np.uint16
+        assert ds.x_counts.indices.dtype == np.int32 and ds.x_counts.data.dtype == np.float32

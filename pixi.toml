@@ -47,6 +47,8 @@ leidenalg = "*"
 
 [feature.prep.tasks]
 prep-data = "python scripts/prepare_datasets.py"
+# numerical parity of the scanpy-free engine with scanpy/squidpy (skipped in `default`)
+test-parity = "pytest -q tests/test_scanpy_parity.py -W ignore"
 
 [environments]
 default = { solve-group = "default" }

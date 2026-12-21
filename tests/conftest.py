@@ -149,3 +149,61 @@ def h5ad_bytes() -> Callable[..., bytes]:
         return buf.getvalue()
 
     return _factory
+
+
+# --------------------------------------------------------------------------------------
+# in-memory synthetic datasets for compute-engine tests
+# --------------------------------------------------------------------------------------
+def make_dataset(
+    counts: sp.spmatrix,
+    var_names: list[str] | None = None,
+    obsm: dict[str, np.ndarray] | None = None,
+    obs: pd.DataFrame | None = None,
+    counts_status: str = "raw_counts",
+):
+    from spatial_analyser.models import SpatialDataset
+    from spatial_analyser.preprocess import normalize_and_log1p
+
+    counts = sp.csr_matrix(counts, dtype=np.float32)
+    n_obs, n_vars = counts.shape
+    raw = counts_status == "raw_counts"
+    return SpatialDataset(
+        name="synthetic",
+        modality="spatial" if obsm and "spatial" in obsm else "single_cell",
+        x_counts=counts if raw else None,
+        x_expr=normalize_and_log1p(counts) if raw else counts,
+        obs=obs if obs is not None else pd.DataFrame(index=[f"c{i}" for i in range(n_obs)]),
+        var=pd.DataFrame(index=var_names or [f"g{j}" for j in range(n_vars)]),
+        obsm=obsm or {},
+        spatial_image=None,
+        counts_status=counts_status,
+        source_kind="uploaded",
+        counts_source="X" if raw else "none",
+    )
+
+
+def planted_clusters(
+    n_clusters: int = 4,
+    cells_per_cluster: int = 100,
+    n_genes: int = 200,
+    n_markers: int = 15,
+    seed: int = 0,
+) -> tuple[sp.csr_matrix, np.ndarray, dict[int, list[int]]]:
+    """Poisson counts with ``n_markers`` 6x up-regulated genes per cluster + size factors.
+
+    Baseline gene rates span a realistic range (gamma-distributed), so planted genes fall
+    into many mean bins, as Seurat-style HVG selection assumes.
+    """
+    rng = np.random.default_rng(seed)
+    n = n_clusters * cells_per_cluster
+    truth = np.repeat(np.arange(n_clusters), cells_per_cluster)
+    base = rng.gamma(1.5, 0.8, size=n_genes) + 0.05
+    rates = np.tile(base, (n, 1))
+    markers: dict[int, list[int]] = {}
+    for c in range(n_clusters):
+        genes = list(range(c * n_markers, (c + 1) * n_markers))
+        markers[c] = genes
+        rates[np.ix_(truth == c, genes)] *= 6.0
+    size_factors = rng.lognormal(0.0, 0.3, size=(n, 1))
+    counts = rng.poisson(rates * size_factors).astype(np.float32)
+    return sp.csr_matrix(counts), truth, markers
