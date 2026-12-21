@@ -31,7 +31,7 @@ app = "marimo run apps/spatial_analyser_app.py"
 edit = "marimo edit apps/spatial_analyser_app.py"
 test = "pytest -q"
 lint = "ruff check src tests scripts apps"
-build-wasm = "marimo export html-wasm apps/spatial_analyser_app.py -o _site --mode run"
+build-wasm = "marimo export html-wasm apps/spatial_analyser_app.py -o _site --mode run -f --no-sandbox"
 serve-wasm = "python -m http.server 8000 -d _site"
 
 # ---------------------------------------------------------------------------
