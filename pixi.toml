@@ -27,18 +27,18 @@ ruff = "*"
 spatial_analyser = { path = ".", editable = true }
 
 [tasks]
-app = "marimo run apps/spatial_analyser.py"
-edit = "marimo edit apps/spatial_analyser.py"
+app = "marimo run apps/spatial_analyser_app.py"
+edit = "marimo edit apps/spatial_analyser_app.py"
 test = "pytest -q"
 lint = "ruff check src tests scripts apps"
-build-wasm = "marimo export html-wasm apps/spatial_analyser.py -o _site --mode run"
+build-wasm = "marimo export html-wasm apps/spatial_analyser_app.py -o _site --mode run"
 serve-wasm = "python -m http.server 8000 -d _site"
 
 # ---------------------------------------------------------------------------
 # prep: offline dataset preparation ONLY (scripts/prepare_datasets.py)
 # ---------------------------------------------------------------------------
 [feature.prep.dependencies]
-scanpy = "*"
+scanpy = "<1.12"
 squidpy = "<1.8.0"
 anndata = "*"
 zarr = "<3.0.0"

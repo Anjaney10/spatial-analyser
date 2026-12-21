@@ -37,3 +37,9 @@ extend-exclude = ["legacy"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "UP", "B"]
+
+# marimo resolves local imports for `marimo export html-wasm` from the notebook dir plus
+# runtime.pythonpath; pointing it at src/ makes marimo auto-bundle spatial_analyser as a
+# pure-Python wheel into _site/public/wheels/ (installed by micropip at Pyodide startup).
+[tool.marimo.runtime]
+pythonpath = ["src"]

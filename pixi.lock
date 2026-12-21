@@ -819,7 +819,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/docutils-0.23.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/editables-0.6-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/exceptiongroup-1.3.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fast-array-utils-1.5.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fasteners-0.20-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-4.7.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/folium-1.0.0-pyh5ded981_0.conda
@@ -895,7 +894,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pytz-2026.6-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/requests-2.34.2-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/rich-15.0.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/scanpy-1.12.5-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/scanpy-1.11.5-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/scikit-build-core-1.2.1-pyhcb39dcd_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/scverse-misc-0.1.10-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/seaborn-0.13.2-hd8ed1ab_3.conda
@@ -969,7 +968,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/docutils-0.23.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/editables-0.6-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/exceptiongroup-1.3.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fast-array-utils-1.5.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fasteners-0.20-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-4.7.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/folium-1.0.0-pyh5ded981_0.conda
@@ -1045,7 +1043,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pytz-2026.6-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/requests-2.34.2-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/rich-15.0.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/scanpy-1.12.5-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/scanpy-1.11.5-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/scikit-build-core-1.2.1-pyhcb39dcd_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/scverse-misc-0.1.10-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/seaborn-0.13.2-hd8ed1ab_3.conda
@@ -1321,7 +1319,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/docutils-0.23.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/editables-0.6-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/exceptiongroup-1.3.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fast-array-utils-1.5.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fasteners-0.20-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-4.7.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/folium-1.0.0-pyh5ded981_0.conda
@@ -1398,7 +1395,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pytz-2026.6-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/requests-2.34.2-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/rich-15.0.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/scanpy-1.12.5-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/scanpy-1.11.5-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/scikit-build-core-1.2.1-pyhcb39dcd_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/scverse-misc-0.1.10-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/seaborn-0.13.2-hd8ed1ab_3.conda
@@ -1672,7 +1669,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/docutils-0.23.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/editables-0.6-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/exceptiongroup-1.3.2-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/fast-array-utils-1.5.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/fasteners-0.20-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/filelock-4.7.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/folium-1.0.0-pyh5ded981_0.conda
@@ -1748,7 +1744,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pytz-2026.6-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/requests-2.34.2-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/rich-15.0.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/scanpy-1.12.5-pyhd8ed1ab_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/scanpy-1.11.5-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/scikit-build-core-1.2.1-pyhcb39dcd_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/scverse-misc-0.1.10-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/seaborn-0.13.2-hd8ed1ab_3.conda
@@ -7368,38 +7364,6 @@ packages:
   run_exports: {}
   size: 24576
   timestamp: 1795172939981
-- conda: https://conda.anaconda.org/conda-forge/noarch/fast-array-utils-1.5.1-pyhc364b38_0.conda
-  sha256: 8fd476247a576bffbe48f5beb67f3108cb467f41dc265d5f71f6c0e391f26a9a
-  md5: af7b867c3f9cf08c92bf9d959c3ef068
-  depends:
-  - python >=3.12
-  - numpy >=2
-  - array-api-compat
-  - python
-  constrains:
-  - numba >=0.57
-  - dask >=2023.6.1
-  - scipy >=1.13
-  extra_depends:
-    accel:
-    - numba >=0.57
-    dask:
-    - dask >=2023.6.1
-    full:
-    - fast-array-utils[extras=[accel, dask, sparse]]
-    - h5py
-    - zarr
-    sparse:
-    - scipy >=1.13
-    testing:
-    - packaging
-  license: MPL-2.0
-  license_family: MOZILLA
-  purls:
-  - pkg:pypi/fast-array-utils?source=hash-mapping
-  run_exports: {}
-  size: 43978
-  timestamp: 1795355878789
 - conda: https://conda.anaconda.org/conda-forge/noarch/fasteners-0.20-pyhd8ed1ab_0.conda
   sha256: dc8a5ae5f8c410a14ba762eb132b28a72dfebb674e3675fd5255d740e12f7383
   md5: 11445cf1b9a9114b82a7dc9f0cd036ec
@@ -8669,43 +8633,39 @@ packages:
   run_exports: {}
   size: 208577
   timestamp: 1775991661559
-- conda: https://conda.anaconda.org/conda-forge/noarch/scanpy-1.12.5-pyhd8ed1ab_0.conda
-  sha256: 3172ecf5821aacc4702a3529c352138f553a10eea2a5c6944f4a0d2dc44b5009
-  md5: 1e5c2a3d663bc0e5961398336813af1b
+- conda: https://conda.anaconda.org/conda-forge/noarch/scanpy-1.11.5-pyhd8ed1ab_0.conda
+  sha256: 42da021bef96f70d6f5af45a0110acf95bdb2dd5087e2c015a4f4f70eb25e48d
+  md5: 8e9d5a835570e7cd76bd7c6cfed487e0
   depends:
-  - anndata >=0.10.8
-  - certifi
-  - fast-array-utils >=1.4
-  - h5py >=3.11
+  - anndata >=0.8
+  - h5py >=3.7.0
   - joblib
-  - legacy-api-wrap >=1.5
-  - matplotlib-base >=3.10
+  - legacy-api-wrap >=1.4.1
+  - matplotlib-base >=3.7.5
   - natsort
-  - networkx >=2.8.8
-  - numba >=0.60
-  - numpy >=2
-  - packaging >=25
-  - pandas >=2.3
-  - patsy
+  - networkx >=2.7.1
+  - numba >=0.57.1
+  - numpy >=1.24.1
+  - packaging >=21.3
+  - pandas >=1.5.3
+  - patsy !=1.0.0
   - pynndescent >=0.5.13
-  - python >=3.12
-  - scikit-learn >=1.6
-  - scipy >=1.13
-  - scverse-misc >=0.0.6
+  - python >=3.10
+  - scikit-learn >=1.1.3
+  - scipy >=1.8.1
   - seaborn >=0.13.2
   - session-info2
   - statsmodels >=0.14.5
   - tqdm
   - typing-extensions
-  - typing_extensions
-  - umap-learn >=0.5.12
+  - umap-learn >=0.5.6
   license: BSD-3-Clause
   license_family: BSD
   purls:
   - pkg:pypi/scanpy?source=hash-mapping
   run_exports: {}
-  size: 2000793
-  timestamp: 1793286429410
+  size: 1957478
+  timestamp: 1761041110723
 - conda: https://conda.anaconda.org/conda-forge/noarch/scikit-build-core-1.2.1-pyhcb39dcd_0.conda
   sha256: 315e38dd7388afadc238503fb7fa98815c0f6ffa8430cdd39a0edf76634b7b83
   md5: dba187ff7450e7a917d4c35b8e66f524

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "generated_by": "scripts/prepare_datasets.py",
+  "versions": {
+    "scanpy": "1.11.5",
+    "squidpy": "1.6.6",
+    "anndata": "0.12.19"
+  },
+  "counts_storage": "raw integer counts in X (uint16 CSR, shuffle+gzip); no layers",
+  "datasets": [
+    {
+      "id": "pbmc3k",
+      "filename": "pbmc3k_workshop.h5ad",
+      "title": "PBMC 3k (10x Genomics)",
+      "modality": "single_cell",
+      "organism": "Homo sapiens",
+      "technology": "10x Chromium 3' v1",
+      "n_obs": 2700,
+      "n_vars": 2811,
+      "size_bytes": 2054972,
+      "sha256": "ab3e19eb3d9d76263649c7cf7fdd1c928838de46ad5eb924a66fea26c063fc6e",
+      "annotation_key": "cell_type",
+      "default_color_by": "cell_type",
+      "obs_columns": [
+        "cell_type",
+        "leiden"
+      ],
+      "obsm_keys": [
+        "X_umap"
+      ],
+      "median_fraction_counts_retained": 0.8395,
+      "description": "~2,700 peripheral blood mononuclear cells from a healthy donor. All cells are kept (including low-quality ones) so QC filtering can be explored; cell types come from the scanpy PBMC3k tutorial (cells that failed its QC are labelled 'Low quality (excluded in reference)').",
+      "source": "scanpy.datasets.pbmc3k() + pbmc3k_processed() louvain labels",
+      "precomputed": "scanpy on the full transcriptome: normalize_total(1e4) -> log1p -> highly_variable_genes(seurat, 2000) -> pca(50) -> neighbors(15, 30 PCs) -> umap -> leiden(igraph, resolution 1.0)"
+    },
+    {
+      "id": "visium_hne",
+      "filename": "visium_hne_workshop.h5ad",
+      "title": "Visium H&E: adult mouse brain (10x Genomics)",
+      "modality": "spatial",
+      "organism": "Mus musculus",
+      "technology": "10x Visium (coronal section, H&E)",
+      "n_obs": 2688,
+      "n_vars": 2611,
+      "size_bytes": 4621553,
+      "sha256": "fe54968c54bde6831ad4f0b57247f3faee62dabb676e5bb5e0a6dea81fabcde2",
+      "annotation_key": "cluster",
+      "default_color_by": "cluster",
+      "obs_columns": [
+        "cluster",
+        "leiden"
+      ],
+      "obsm_keys": [
+        "spatial",
+        "X_umap"
+      ],
+      "image_shape": [
+        809,
+        623,
+        3
+      ],
+      "image_note": "hires H&E resized to <= 1024 px then cropped to the tissue; obsm['spatial'] was shifted by -spatial_offset_fullres so pixel = spatial * tissue_lowres_scalef",
+      "spatial_offset_fullres": [
+        1699.254,
+        975.923
+      ],
+      "n_moran_genes": 1000,
+      "median_fraction_counts_retained": 0.5787,
+      "description": "Coronal section of the adult mouse brain with an H&E image. Spot annotations ('cluster') are the anatomical regions provided by squidpy; Moran's I was computed on the top highly variable genes with a 6-neighbour hexagonal grid.",
+      "source": "squidpy.datasets.visium_hne_adata() (raw counts from .raw.X)",
+      "precomputed": "scanpy on the full transcriptome: normalize_total(1e4) -> log1p -> highly_variable_genes(seurat, 2000) -> pca(50) -> neighbors(15, 30 PCs) -> umap -> leiden(igraph, resolution 1.0); squidpy spatial_neighbors(grid, 6) + spatial_autocorr(moran)"
+    }
+  ]
+}
