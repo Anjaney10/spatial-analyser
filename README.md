@@ -58,7 +58,7 @@ To analyze larger `.h5ad` files without the 15 MB browser limit:
 1. Install [pixi](https://pixi.sh).
 2. Clone the repository and launch the app:
    ```bash
-   git clone https://github.com/<username>/spatial_analyser.git
+   git clone https://github.com/Anjaney10/spatial_analyser.git
    cd spatial_analyser
    pixi run app
    ```
