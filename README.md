@@ -58,8 +58,8 @@ To analyze larger `.h5ad` files without the 15 MB browser limit:
 1. Install [pixi](https://pixi.sh).
 2. Clone the repository and launch the app:
    ```bash
-   git clone https://github.com/Anjaney10/spatial_analyser.git
-   cd spatial_analyser
+   git clone https://github.com/Anjaney10/spatial-analyser.git
+   cd spatial-analyser
    pixi run app
    ```
    Use `pixi run edit` to open the notebook in marimo's editor. Both tasks pass `--no-sandbox` so they run directly inside the `pixi` environment without prompting for a separate `uv` sandbox.
